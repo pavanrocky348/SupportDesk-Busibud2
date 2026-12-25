@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SupportDesk | Busibud</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange:#f47738;
+  --orange-dark:#df6025;
+  --orange-light:#fff0e7;
+  --ink:#252525;
+  --muted:#858585;
+  --bg:#f7f7f8;
+  --white:#fff;
+  --line:#eeeeef;
+  --sidebar:#242323;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:250px;background:var(--sidebar);color:#fff;padding:26px 17px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:10}
+.brand{display:flex;align-items:center;gap:12px;padding:0 9px 34px}
+.brand-icon{width:39px;height:39px;background:var(--orange);border-radius:12px;display:grid;place-items:center;font-size:21px;font-weight:800}
+.brand h2{font-size:18px;letter-spacing:-.6px}
+.brand small{display:block;color:#aaa;font-size:10px;margin-top:4px}
+.nav-title{font-size:10px;color:#888;text-transform:uppercase;letter-spacing:1.5px;padding:12px 12px}
+.nav{display:grid;gap:6px}
+.nav button{border:0;background:transparent;color:#bbb;text-align:left;padding:13px 12px;border-radius:9px;display:flex;align-items:center;gap:13px;font-size:13px;font-weight:500}
+.nav button .ico{font-size:17px;width:20px;text-align:center}
+.nav button:hover{background:#343333;color:#fff}
+.nav button.active{background:var(--orange);color:#fff}
+.nav .count{margin-left:auto;background:#494747;color:#eee;border-radius:20px;padding:3px 8px;font-size:10px}
+.nav button.active .count{background:#fff3;color:white}
+.sidebar-bottom{margin-top:auto;border-top:1px solid #444;padding:18px 8px 0}
+.profile{display:flex;align-items:center;gap:10px}
+.avatar{width:37px;height:37px;border-radius:50%;background:#ffbd91;color:#71350e;display:grid;place-items:center;font-weight:800;font-size:13px}
+.profile strong{font-size:12px;display:block}
+.profile small{font-size:10px;color:#aaa}
+.main{margin-left:250px;width:calc(100% - 250px);padding:28px 34px 50px;max-width:1600px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.breadcrumb{font-size:12px;color:var(--muted)}
+.breadcrumb strong{color:var(--ink)}
+.top-actions{display:flex;align-items:center;gap:12px}
+.icon-btn{height:39px;width:39px;background:white;border:1px solid var(--line);border-radius:11px}
+.page{display:none}
+.page.active{display:block}
+.page-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}
+.page-heading h1{font-size:25px;letter-spacing:-1px}
+.page-heading p{color:var(--muted);font-size:12px;margin-top:7px}
+.btn{border:0;background:var(--orange);color:white;padding:12px 17px;border-radius:9px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{background:var(--orange-dark)}
+.btn.secondary{background:white;color:#444;border:1px solid var(--line)}
+.welcome{background:linear-gradient(110deg,#e9672d,#ff9b5c);color:white;border-radius:17px;padding:27px 30px;margin-bottom:23px;display:flex;justify-content:space-between;align-items:center;overflow:hidden;position:relative}
+.welcome h2{font-size:22px;letter-spacing:-.7px}
+.welcome p{font-size:12px;color:#fff0e8;margin-top:9px}
+.welcome-art{font-size:65px;opacity:.8;padding-right:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:23px}
+.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:19px}
+.stat-top{display:flex;justify-content:space-between;align-items:center}
+.stat-label{font-size:11px;color:var(--muted);font-weight:600}
+.stat-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:16px}
+.stat h2{font-size:27px;margin-top:14px;letter-spacing:-1px}
+.stat small{font-size:10px;color:#999;display:block;margin-top:6px}
+.orange{background:#fff0e7;color:#e86b2d}
+.purple{background:#f1edff;color:#7758d6}
+.green{background:#e9f8ef;color:#26975a}
+.blue{background:#eaf3ff;color:#3979d8}
+.content-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;margin-bottom:22px}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:20px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:19px}
+.panel-head h3{font-size:14px}
+.panel-head a{color:var(--orange);font-size:11px;text-decoration:none;font-weight:700;cursor:pointer}
+.chart{height:175px;display:flex;align-items:end;justify-content:space-around;border-bottom:1px solid var(--line);padding:0 5px}
+.bar-group{height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:8px;flex:1}
+.bar{width:23px;border-radius:6px 6px 2px 2px;background:#ffd2b8}
+.bar.highlight{background:var(--orange)}
+.bar-label{font-size:10px;color:#999;padding-bottom:9px}
+.legend{display:flex;gap:15px;margin-top:14px;font-size:10px;color:#888}
+.legend span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:3px;background:var(--orange);margin-right:6px}
+.legend span+span:before{background:#ffd2b8}
+.activity{display:grid;gap:18px}
+.activity-item{display:flex;gap:11px;align-items:flex-start}
+.activity-dot{width:32px;height:32px;border-radius:10px;background:var(--orange-light);display:grid;place-items:center;color:var(--orange);flex-shrink:0}
+.activity-item strong{font-size:11px;display:block}
+.activity-item p{font-size:10px;color:#888;margin-top:5px;line-height:1.5}
+.activity-item small{font-size:9px;color:#aaa}
+.table-panel{background:white;border:1px solid var(--line);border-radius:14px;padding:20px}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:650px}
+th{text-align:left;color:#999;font-size:10px;font-weight:600;padding:13px 12px;border-bottom:1px solid var(--line)}
+td{padding:15px 12px;border-bottom:1px solid #f3f3f3;font-size:11px}
+tr:last-child td{border-bottom:0}
+.ticket-title{font-weight:700;font-size:11px}
+.ticket-id{font-size:9px;color:#999;margin-top:5px}
+.customer{display:flex;align-items:center;gap:9px}
+.mini-avatar{width:29px;height:29px;border-radius:9px;background:#fff0e7;color:#c55a24;display:grid;place-items:center;font-size:10px;font-weight:800}
+.badge{display:inline-block;padding:6px 9px;border-radius:20px;font-size:9px;font-weight:700;white-space:nowrap}
+.status-open{background:#fff0e7;color:#d9672b}
+.status-pending{background:#fff6dc;color:#a77812}
+.status-resolved{background:#e8f7ed;color:#27834a}
+.priority-high{background:#ffe9e9;color:#d64b4b}
+.priority-medium{background:#fff5df;color:#ad7a18}
+.priority-low{background:#eaf3ff;color:#3979d8}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:17px}
+.filters input,.filters select{border:1px solid var(--line);background:#fff;border-radius:8px;padding:11px 12px;font-size:11px;outline:none}
+.filters input{flex:1;min-width:160px}
+.form-panel{max-width:850px;background:white;border:1px solid var(--line);border-radius:15px;padding:25px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:19px}
+.field{display:grid;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font-size:11px;font-weight:700;color:#555}
+.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #e8e8e8;border-radius:8px;outline:none;font-size:12px;background:#fff}
+.field textarea{height:115px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange)}
+.form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:23px}
+.detail-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.detail-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.detail-card h3{font-size:14px;margin-bottom:17px}
+.detail-card p{font-size:12px;color:#777;line-height:1.8}
+.detail-meta{display:grid;gap:15px}
+.detail-meta div{border-bottom:1px solid var(--line);padding-bottom:12px}
+.detail-meta small{display:block;color:#999;font-size:10px;margin-bottom:6px}
+.detail-meta strong{font-size:12px}
+.empty{text-align:center;padding:35px;color:#999;font-size:12px}
+.mobile-brand{display:none}
+@media(max-width:900px){
+ .sidebar{width:215px}.main{margin-left:215px;width:calc(100% - 215px);padding:24px 20px}
+ .stats{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .sidebar{width:100%;height:67px;inset:auto 0 0 0;padding:6px 5px;display:block}
+ .brand,.nav-title,.sidebar-bottom{display:none}
+ .nav{display:flex;justify-content:space-around;gap:0;height:100%;align-items:center}
+ .nav button{padding:8px 5px;flex:1;flex-direction:column;gap:3px;font-size:9px;border-radius:8px}
+ .nav button .ico{font-size:17px}
+ .nav button .count{display:none}
+ .main{margin:0;width:100%;padding:20px 14px 90px}
+ .topbar{margin-bottom:23px}
+ .top-actions .icon-btn{width:34px;height:34px}
+ .page-heading h1{font-size:21px}
+ .page-heading{align-items:flex-start}
+ .welcome{padding:22px 18px}
+ .welcome h2{font-size:18px}
+ .welcome-art{font-size:45px;padding:0}
+ .stats{gap:10px}
+ .stat{padding:14px}
+ .stat h2{font-size:23px}
+ .stat-label{font-size:10px}
+ .panel,.table-panel{padding:15px}
+ .form-panel{padding:17px}
+ .form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .detail-layout{grid-template-columns:1fr}
+ .page-heading .btn{padding:10px;font-size:10px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-icon">S</div>
+    <div><h2>SupportDesk</h2><small>BUSIBUD WORKSPACE</small></div>
+  </div>
+  <div class="nav-title">Workspace</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+    <button data-page="tickets"><span class="ico">▤</span>All Tickets <span class="count" id="allCount">6</span></button>
+    <button data-page="mine"><span class="ico">♙</span>Assigned to Me</button>
+    <button data-page="pending"><span class="ico">◷</span>Pending</button>
+    <button data-page="resolved"><span class="ico">✓</span>Resolved</button>
+    <div class="nav-title">Management</div>
+    <button data-page="create"><span class="ico">＋</span>Create Ticket</button>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="profile"><div class="avatar">AD</div><div><strong>Administrator</strong><small>Support Manager</small></div></div>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="breadcrumb">Workspace / <strong id="crumb">Dashboard</strong></div>
+    <div class="top-actions"><button class="icon-btn" title="Notifications">♧</button><div class="avatar">AD</div></div>
+  </header>
+
+  <section class="page active" id="dashboard">
+    <div class="welcome">
+      <div><h2>Good afternoon, Administrator! 👋</h2><p>Here's what's happening with your support workspace today.</p></div>
+      <div class="welcome-art">✳</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-top"><span class="stat-label">Total Tickets</span><span class="stat-icon orange">▤</span></div><h2 id="totalStat">6</h2><small>All support requests</small></div>
+      <div class="stat"><div class="stat-top"><span class="stat-label">Open Tickets</span><span class="stat-icon purple">◷</span></div><h2 id="openStat">3</h2><small>Awaiting action</small></div>
+      <div class="stat"><div class="stat-top"><span class="stat-label">Pending Tickets</span><span class="stat-icon blue">◉</span></div><h2 id="pendingStat">1</h2><small>Waiting for response</small></div>
+      <div class="stat"><div class="stat-top"><span class="stat-label">Resolved</span><span class="stat-icon green">✓</span></div><h2 id="resolvedStat">2</h2><small>Successfully completed</small></div>
+    </div>
+    <div class="content-grid">
+      <div class="panel">
+        <div class="panel-head"><h3>Ticket Overview</h3><span style="font-size:10px;color:#999">This week</span></div>
+        <div class="chart">
+          <div class="bar-group"><div class="bar" style="height:42%"></div><span class="bar-label">Mon</span></div>
+          <div class="bar-group"><div class="bar" style="height:68%"></div><span class="bar-label">Tue</span></div>
+          <div class="bar-group"><div class="bar highlight" style="height:85%"></div><span class="bar-label">Wed</span></div>
+          <div class="bar-group"><div class="bar" style="height:54%"></div><span class="bar-label">Thu</span></div>
+          <div class="bar-group"><div class="bar" style="height:72%"></div><span class="bar-label">Fri</span></div>
+          <div class="bar-group"><div class="bar" style="height:36%"></div><span class="bar-label">Sat</span></div>
+          <div class="bar-group"><div class="bar" style="height:25%"></div><span class="bar-label">Sun</span></div>
+        </div>
+        <div class="legend"><span>Created tickets</span><span>Resolved tickets</span></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Recent Activity</h3><a onclick="showPage('tickets')">View all</a></div>
+        <div class="activity">
+          <div class="activity-item"><div class="activity-dot">＋</div><div><strong>New ticket created</strong><p>Customer reported a payment issue.</p><small>Recently</small></div></div>
+          <div class="activity-item"><div class="activity-dot">✓</div><div><strong>Ticket resolved</strong><p>Account access issue was resolved.</p><small>Today</small></div></div>
+          <div class="activity-item"><div class="activity-dot">✉</div><div><strong>Customer message</strong><p>A customer replied to a support request.</p><small>Today</small></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="table-panel">
+      <div class="panel-head"><h3>Recent Tickets</h3><a onclick="showPage('tickets')">View all tickets →</a></div>
+      <div class="table-wrap"><table><thead><tr><th>TICKET</th><th>CUSTOMER</th><th>PRIORITY</th><th>STATUS</th><th>DATE</th></tr></thead><tbody id="recentRows"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="page" id="tickets">
+    <div class="page-heading"><div><h1>All Tickets</h1><p>Manage and track all customer support requests.</p></div><button class="btn" onclick="showPage('create')">＋ Create Ticket</button></div>
+    <div class="table-panel">
+      <div class="filters"><input id="search" placeholder="Search tickets or customers..." oninput="renderTickets()"><select id="statusFilter" onchange="renderTickets()"><option value="">All statuses</option><option>Open</option><option>Pending</option><option>Resolved</option></select><select id="priorityFilter" onchange="renderTickets()"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select></div>
+      <div class="table-wrap"><table><thead><tr><th>TICKET</th><th>CUSTOMER</th><th>PRIORITY</th><th>STATUS</th><th>ASSIGNED TO</th><th>DATE</th><th>ACTION</th></tr></thead><tbody id="ticketRows"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="page" id="mine">
+    <div class="page-heading"><div><h1>Assigned to Me</h1><p>Tickets currently assigned to your workspace.</p></div></div>
+    <div class="table-panel"><div class="table-wrap"><table><thead><tr><th>TICKET</th><th>CUSTOMER</th><th>PRIORITY</th><th>STATUS</th><th>DATE</th><th>ACTION</th></tr></thead><tbody id="mineRows"></tbody></table></div></div>
+  </section>
+
+  <section class="page" id="pending">
+    <div class="page-heading"><div><h1>Pending Tickets</h1><p>Requests waiting for a response or further action.</p></div></div>
+    <div class="table-panel"><div class="table-wrap"><table><thead><tr><th>TICKET</th><th>CUSTOMER</th><th>PRIORITY</th><th>STATUS</th><th>DATE</th><th>ACTION</th></tr></thead><tbody id="pendingRows"></tbody></table></div></div>
+  </section>
+
+  <section class="page" id="resolved">
+    <div class="page-heading"><div><h1>Resolved Tickets</h1><p>Successfully completed customer requests.</p></div></div>
+    <div class="table-panel"><div class="table-wrap"><table><thead><tr><th>TICKET</th><th>CUSTOMER</th><th>PRIORITY</th><th>STATUS</th><th>DATE</th><th>ACTION</th></tr></thead><tbody id="resolvedRows"></tbody></table></div></div>
+  </section>
+
+  <section class="page" id="create">
+    <div class="page-heading"><div><h1>Create New Ticket</h1><p>Enter customer details and describe the support request.</p></div></div>
+    <div class="form-panel">
+      <form id="ticketForm">
+        <div class="form-grid">
+          <div class="field"><label>Customer Name *</label><input id="customerName" required placeholder="Enter customer name"></div>
+          <div class="field"><label>Customer Email *</label><input id="customerEmail" type="email" required placeholder="customer@email.com"></div>
+          <div class="field full"><label>Ticket Subject *</label><input id="subject" required placeholder="Briefly describe the issue"></div>
+          <div class="field"><label>Priority</label><select id="priority"><option>Medium</option><option>High</option><option>Low</option></select></div>
+          <div class="field"><label>Initial Status</label><select id="newStatus"><option>Open</option><option>Pending</option></select></div>
+          <div class="field full"><label>Description *</label><textarea id="description" required placeholder="Describe the customer's issue in detail..."></textarea></div>
+        </div>
+        <div class="form-actions"><button type="button" class="btn secondary" onclick="showPage('dashboard')">Cancel</button><button class="btn" type="submit">Create Ticket →</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="page" id="detail">
+    <div class="page-heading"><div><h1>Ticket Details</h1><p>Review customer information and ticket status.</p></div><button class="btn secondary" onclick="showPage('tickets')">← Back to tickets</button></div>
+    <div class="detail-layout">
+      <div class="detail-card"><h3 id="detailSubject">Ticket subject</h3><div id="detailBadges" style="margin-bottom:18px"></div><p id="detailDescription"></p><div style="margin-top:25px;border-top:1px solid #eee;padding-top:18px"><h3>Conversation</h3><div class="empty">No messages yet. Messaging will be connected in the next development phase.</div></div></div>
+      <div class="detail-card"><h3>Customer Information</h3><div class="detail-meta"><div><small>Ticket ID</small><strong id="detailId"></strong></div><div><small>Customer Name</small><strong id="detailName"></strong></div><div><small>Email Address</small><strong id="detailEmail"></strong></div><div><small>Assigned To</small><strong id="detailAssigned"></strong></div><div><small>Created Date</small><strong id="detailDate"></strong></div></div><div style="margin-top:20px"><label style="font-size:11px;font-weight:700">Update Status</label><select id="detailStatus" onchange="updateStatus()" style="width:100%;padding:11px;margin-top:8px;border:1px solid #eee;border-radius:8px"><option>Open</option><option>Pending</option><option>Resolved</option></select></div></div>
+    </div>
+  </section>
+</main>
+</div>
+
+<script>
+let tickets=[
+{id:1,code:"TK-1001",name:"Rahul Sharma",email:"rahul@example.com",subject:"Payment not processed",description:"My recent payment was deducted but the order is still showing unpaid. Please check and help me resolve this.",priority:"High",status:"Open",assigned:"Administrator",date:"25 Dec 2026"},
+{id:2,code:"TK-1002",name:"Priya Reddy",email:"priya@example.com",subject:"Unable to login to account",description:"I am unable to access my account even after resetting my password.",priority:"Medium",status:"Pending",assigned:"Administrator",date:"25 Dec 2026"},
+{id:3,code:"TK-1003",name:"Arjun Kumar",email:"arjun@example.com",subject:"Refund request",description:"I would like an update on my refund request.",priority:"Low",status:"Resolved",assigned:"Administrator",date:"24 Dec 2026"},
+{id:4,code:"TK-1004",name:"Sneha Rao",email:"sneha@example.com",subject:"Account verification issue",description:"My account verification is not completing. Please assist.",priority:"High",status:"Open",assigned:"Administrator",date:"24 Dec 2026"},
+{id:5,code:"TK-1005",name:"Vikram Singh",email:"vikram@example.com",subject:"Incorrect invoice details",description:"The invoice contains incorrect billing information.",priority:"Medium",status:"Resolved",assigned:"Administrator",date:"23 Dec 2026"},
+{id:6,code:"TK-1006",name:"Ananya Das",email:"ananya@example.com",subject:"Request for account update",description:"I need assistance updating my account information.",priority:"Low",status:"Open",assigned:"Administrator",date:"23 Dec 2026"}
+];
+let selectedId=null;
+function badge(value,type){
+ let cls=type==="status"?"status-"+value.toLowerCase():"priority-"+value.toLowerCase();
+ return `<span class="badge ${cls}">${value}</span>`;
+}
+function row(t,showAssigned=false){
+ return `<tr><td><div class="ticket-title">${t.subject}</div><div class="ticket-id">${t.code}</div></td><td><div class="customer"><div class="mini-avatar">${t.name.split(" ").map(x=>x[0]).slice(0,2).join("")}</div>${t.name}</div></td><td>${badge(t.priority,"priority")}</td><td>${badge(t.status,"status")}</td>${showAssigned?`<td>${t.assigned}</td>`:""}<td>${t.date}</td><td><button class="btn secondary" style="padding:7px 10px" onclick="openTicket(${t.id})">View</button></td></tr>`;
+}
+function renderTickets(){
+ const q=(document.getElementById("search")?.value||"").toLowerCase();
+ const s=document.getElementById("statusFilter")?.value||"";
+ const p=document.getElementById("priorityFilter")?.value||"";
+ let filtered=tickets.filter(t=>(t.subject+" "+t.name+" "+t.code).toLowerCase().includes(q)&&(!s||t.status===s)&&(!p||t.priority===p));
+ document.getElementById("ticketRows").innerHTML=filtered.map(t=>row(t,true)).join("")||`<tr><td colspan="7" class="empty">No matching tickets found.</td></tr>`;
+}
+function fillTable(id,list){
+ document.getElementById(id).innerHTML=list.map(t=>row(t)).join("")||`<tr><td colspan="6" class="empty">No tickets here yet.</td></tr>`;
+}
+function refresh(){
+ document.getElementById("allCount").textContent=tickets.length;
+ document.getElementById("totalStat").textContent=tickets.length;
+ document.getElementById("openStat").textContent=tickets.filter(t=>t.status==="Open").length;
+ document.getElementById("pendingStat").textContent=tickets.filter(t=>t.status==="Pending").length;
+ document.getElementById("resolvedStat").textContent=tickets.filter(t=>t.status==="Resolved").length;
+ document.getElementById("recentRows").innerHTML=tickets.slice(0,5).map(t=>row(t)).join("");
+ renderTickets();
+ fillTable("mineRows",tickets.filter(t=>t.assigned==="Administrator"));
+ fillTable("pendingRows",tickets.filter(t=>t.status==="Pending"));
+ fillTable("resolvedRows",tickets.filter(t=>t.status==="Resolved"));
+}
+function showPage(page){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.getElementById(page).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===page));
+ let labels={dashboard:"Dashboard",tickets:"All Tickets",mine:"Assigned to Me",pending:"Pending",resolved:"Resolved",create:"Create Ticket",detail:"Ticket Details"};
+ document.getElementById("crumb").textContent=labels[page];
+ if(page==="tickets")renderTickets();
+ window.scrollTo(0,0);
+}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function openTicket(id){
+ let t=tickets.find(x=>x.id===id);if(!t)return;
+ selectedId=id;
+ document.getElementById("detailSubject").textContent=t.subject;
+ document.getElementById("detailBadges").innerHTML=badge(t.status,"status")+" "+badge(t.priority,"priority");
+ document.getElementById("detailDescription").textContent=t.description;
+ document.getElementById("detailId").textContent=t.code;
+ document.getElementById("detailName").textContent=t.name;
+ document.getElementById("detailEmail").textContent=t.email;
+ document.getElementById("detailAssigned").textContent=t.assigned;
+ document.getElementById("detailDate").textContent=t.date;
+ document.getElementById("detailStatus").value=t.status;
+ showPage("detail");
+}
+function updateStatus(){
+ let t=tickets.find(x=>x.id===selectedId);if(!t)return;
+ t.status=document.getElementById("detailStatus").value;
+ refresh();
+ openTicket(selectedId);
+}
+document.getElementById("ticketForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ let next=tickets.length?Math.max(...tickets.map(t=>t.id))+1:1;
+ let code="TK-"+(1000+next);
+ tickets.unshift({
+ id:next,code,name:document.getElementById("customerName").value.trim(),
+ email:document.getElementById("customerEmail").value.trim(),
+ subject:document.getElementById("subject").value.trim(),
+ description:document.getElementById("description").value.trim(),
+ priority:document.getElementById("priority").value,
+ status:document.getElementById("newStatus").value,
+ assigned:"Administrator",
+ date:new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"})
+ });
+ e.target.reset();
+ refresh();
+ showPage("tickets");
+});
+refresh();
+</script>
+</body>
+</html>
