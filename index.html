@@ -23,33 +23,10 @@ button{cursor:pointer}
 .brand-icon{width:39px;height:39px;background:var(--orange);border-radius:12px;display:grid;place-items:center;font-size:21px;font-weight:800}
 .brand h2{font-size:18px;letter-spacing:-.6px}
 .brand small{display:block;color:#aaa;font-size:10px;margin-top:4px}
-
-/* Haritha Jampa workspace profile */
-.workspace-user{
-display:flex;
-align-items:center;
-gap:11px;
-padding:14px 11px;
-margin:0 0 18px;
-background:#343333;
-border:1px solid #414040;
-border-radius:12px;
-}
-.workspace-avatar{
-width:39px;
-height:39px;
-border-radius:11px;
-background:var(--orange);
-color:#fff;
-display:grid;
-place-items:center;
-font-size:13px;
-font-weight:800;
-flex-shrink:0;
-}
+.workspace-user{display:flex;align-items:center;gap:11px;padding:14px 11px;margin:0 0 18px;background:#343333;border:1px solid #414040;border-radius:12px}
+.workspace-avatar{width:39px;height:39px;border-radius:11px;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;flex-shrink:0}
 .workspace-user strong{display:block;font-size:12px;color:#fff}
 .workspace-user small{display:block;font-size:10px;color:#aaa;margin-top:5px}
-
 .nav-title{font-size:10px;color:#888;text-transform:uppercase;letter-spacing:1.5px;padding:12px}
 .nav{display:grid;gap:6px}
 .nav button{border:0;background:transparent;color:#bbb;text-align:left;padding:13px 12px;border-radius:9px;display:flex;align-items:center;gap:13px;font-size:13px;font-weight:500}
@@ -148,8 +125,6 @@ tr:last-child td{border-bottom:0}
 .detail-meta small{display:block;color:#999;font-size:10px;margin-bottom:6px}
 .detail-meta strong{font-size:12px}
 .empty{text-align:center;padding:25px;color:#999;font-size:12px}
-
-/* Conversation */
 .conversation{margin-top:22px;border-top:1px solid #eee;padding-top:20px}
 .message-list{display:grid;gap:15px;margin:18px 0}
 .message{display:flex;gap:10px;align-items:flex-start}
@@ -158,6 +133,8 @@ tr:last-child td{border-bottom:0}
 .message-content p{font-size:12px;color:#666;line-height:1.6;margin-top:7px;overflow-wrap:anywhere}
 .message-content small{font-size:9px;color:#aaa;display:block;margin-top:8px}
 .message.mine .message-content{background:#fff0e7}
+.message.bot .message-content{background:#edf6ff}
+.typing-indicator{font-size:11px;color:#888;font-style:italic;padding:8px 4px}
 .message-compose{border:1px solid #eee;border-radius:12px;padding:12px;margin-top:15px}
 .message-compose textarea{width:100%;border:0;outline:none;resize:vertical;min-height:65px;font-size:12px}
 .compose-actions{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -166,7 +143,6 @@ tr:last-child td{border-bottom:0}
 .timeline{margin-top:22px;border-top:1px solid #eee;padding-top:20px}
 .timeline-item{display:flex;gap:12px;margin:17px 0}
 .timeline-icon{width:28px;height:28px;background:#fff0e7;color:#e86b2d;border-radius:50%;display:grid;place-items:center;font-size:12px;flex-shrink:0}
-
 @media(max-width:900px){
 .sidebar{width:215px}
 .main{margin-left:215px;width:calc(100% - 215px);padding:24px 20px}
@@ -206,22 +182,15 @@ tr:last-child td{border-bottom:0}
 
 <body>
 <div class="app">
-
 <aside class="sidebar">
 <div class="brand">
 <div class="brand-icon">S</div>
 <div><h2>SupportDesk</h2><small>BUSIBUD WORKSPACE</small></div>
 </div>
-
-<!-- Workspace user identity -->
 <div class="workspace-user">
 <div class="workspace-avatar">HJ</div>
-<div>
-<strong>Haritha Jampa</strong>
-<small>Workspace</small>
+<div><strong>Haritha Jampa</strong><small>Workspace</small></div>
 </div>
-</div>
-
 <nav class="nav">
 <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
 <button data-page="tickets"><span class="ico">▤</span>All Tickets <span class="count" id="allCount">6</span></button>
@@ -231,12 +200,8 @@ tr:last-child td{border-bottom:0}
 <div class="nav-title">Management</div>
 <button data-page="create"><span class="ico">＋</span>Create Ticket</button>
 </nav>
-
 <div class="sidebar-bottom">
-<div class="profile">
-<div class="avatar">AD</div>
-<div><strong>Administrator</strong><small>Support Manager</small></div>
-</div>
+<div class="profile"><div class="avatar">AD</div><div><strong>Administrator</strong><small>Support Manager</small></div></div>
 </div>
 </aside>
 
@@ -251,14 +216,12 @@ tr:last-child td{border-bottom:0}
 <div><h2>Good afternoon, Administrator! 👋</h2><p>Here's what's happening with your support workspace today.</p></div>
 <div class="welcome-art">✳</div>
 </div>
-
 <div class="stats">
 <div class="stat"><div class="stat-top"><span class="stat-label">Total Tickets</span><span class="stat-icon orange">▤</span></div><h2 id="totalStat">6</h2><small>All support requests</small></div>
 <div class="stat"><div class="stat-top"><span class="stat-label">Open Tickets</span><span class="stat-icon purple">◷</span></div><h2 id="openStat">3</h2><small>Awaiting action</small></div>
 <div class="stat"><div class="stat-top"><span class="stat-label">Pending Tickets</span><span class="stat-icon blue">◉</span></div><h2 id="pendingStat">1</h2><small>Waiting for response</small></div>
 <div class="stat"><div class="stat-top"><span class="stat-label">Resolved</span><span class="stat-icon green">✓</span></div><h2 id="resolvedStat">2</h2><small>Successfully completed</small></div>
 </div>
-
 <div class="content-grid">
 <div class="panel">
 <div class="panel-head"><h3>Ticket Overview</h3><span style="font-size:10px;color:#999">This week</span></div>
@@ -273,7 +236,6 @@ tr:last-child td{border-bottom:0}
 </div>
 <div class="legend"><span>Created tickets</span><span>Resolved tickets</span></div>
 </div>
-
 <div class="panel">
 <div class="panel-head"><h3>Recent Activity</h3><a onclick="showPage('tickets')">View all</a></div>
 <div class="activity">
@@ -283,7 +245,6 @@ tr:last-child td{border-bottom:0}
 </div>
 </div>
 </div>
-
 <div class="table-panel">
 <div class="panel-head"><h3>Recent Tickets</h3><a onclick="showPage('tickets')">View all tickets →</a></div>
 <div class="table-wrap"><table><thead><tr><th>TICKET</th><th>CUSTOMER</th><th>PRIORITY</th><th>STATUS</th><th>DATE</th></tr></thead><tbody id="recentRows"></tbody></table></div>
@@ -336,34 +297,28 @@ tr:last-child td{border-bottom:0}
 
 <section class="page" id="detail">
 <div class="page-heading"><div><h1>Ticket Details</h1><p>Review customer information and ticket status.</p></div><button class="btn secondary" onclick="showPage('tickets')">← Back to tickets</button></div>
-
 <div class="detail-layout">
 <div class="detail-card">
 <h3 id="detailSubject">Ticket subject</h3>
 <div id="detailBadges" style="margin-bottom:18px"></div>
 <p id="detailDescription"></p>
-
 <div class="conversation">
 <h3>Customer Conversation</h3>
 <div class="message-list" id="messageList"></div>
 <div class="message-compose">
 <textarea id="messageInput" placeholder="Write a reply to the customer..."></textarea>
 <div class="compose-actions">
-<label class="attach-btn">📎 Attach file
-<input type="file" id="messageFile" hidden>
-</label>
+<label class="attach-btn">📎 Attach file<input type="file" id="messageFile" hidden></label>
 <button class="btn" type="button" onclick="sendMessage()">Send Message ➤</button>
 </div>
 <div id="attachmentArea" class="attachment-area" hidden></div>
 </div>
 </div>
-
 <div class="timeline">
 <h3>Ticket Activity</h3>
 <div id="timelineList"></div>
 </div>
 </div>
-
 <div class="detail-card">
 <h3>Customer Information</h3>
 <div class="detail-meta">
@@ -382,7 +337,6 @@ tr:last-child td{border-bottom:0}
 </div>
 </div>
 </section>
-
 </main>
 </div>
 
@@ -401,6 +355,7 @@ const initialTickets=[
 let tickets=[];
 let selectedId=null;
 let attachmentNames=[];
+let replyTimers={};
 
 function loadData(){
  try{
@@ -411,11 +366,8 @@ function loadData(){
 }
 
 function saveData(){
- try{
- localStorage.setItem(STORAGE_KEY,JSON.stringify(tickets));
- }catch(error){
- console.warn("Browser storage unavailable",error);
- }
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(tickets));}
+ catch(error){console.warn("Browser storage unavailable",error);}
 }
 
 function timeNow(){
@@ -447,12 +399,10 @@ function renderTickets(){
  const q=(document.getElementById("search")?.value||"").toLowerCase();
  const s=document.getElementById("statusFilter")?.value||"";
  const p=document.getElementById("priorityFilter")?.value||"";
-
  const filtered=tickets.filter(t=>
  (t.subject+" "+t.name+" "+t.code).toLowerCase().includes(q)&&
  (!s||t.status===s)&&(!p||t.priority===p)
  );
-
  document.getElementById("ticketRows").innerHTML=
  filtered.map(t=>row(t,true)).join("")||
  `<tr><td colspan="7" class="empty">No matching tickets found.</td></tr>`;
@@ -470,9 +420,7 @@ function refresh(){
  document.getElementById("openStat").textContent=tickets.filter(t=>t.status==="Open").length;
  document.getElementById("pendingStat").textContent=tickets.filter(t=>t.status==="Pending").length;
  document.getElementById("resolvedStat").textContent=tickets.filter(t=>t.status==="Resolved").length;
-
  document.getElementById("recentRows").innerHTML=tickets.slice(0,5).map(t=>row(t)).join("");
-
  renderTickets();
  fillTable("mineRows",tickets.filter(t=>t.assigned==="Administrator"));
  fillTable("pendingRows",tickets.filter(t=>t.status==="Pending"));
@@ -482,19 +430,11 @@ function refresh(){
 function showPage(page){
  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
  document.getElementById(page).classList.add("active");
-
  document.querySelectorAll(".nav button").forEach(x=>
  x.classList.toggle("active",x.dataset.page===page)
  );
-
- const labels={
- dashboard:"Dashboard",tickets:"All Tickets",mine:"Assigned to Me",
- pending:"Pending",resolved:"Resolved",create:"Create Ticket",
- detail:"Ticket Details"
- };
-
+ const labels={dashboard:"Dashboard",tickets:"All Tickets",mine:"Assigned to Me",pending:"Pending",resolved:"Resolved",create:"Create Ticket",detail:"Ticket Details"};
  document.getElementById("crumb").textContent=labels[page];
-
  if(page==="tickets")renderTickets();
  window.scrollTo(0,0);
 }
@@ -511,13 +451,9 @@ function addActivity(ticket,text){
 function openTicket(id){
  const t=tickets.find(x=>x.id===id);
  if(!t)return;
-
  selectedId=id;
-
  document.getElementById("detailSubject").textContent=t.subject;
- document.getElementById("detailBadges").innerHTML=
- badge(t.status,"status")+" "+badge(t.priority,"priority");
-
+ document.getElementById("detailBadges").innerHTML=badge(t.status,"status")+" "+badge(t.priority,"priority");
  document.getElementById("detailDescription").textContent=t.description;
  document.getElementById("detailId").textContent=t.code;
  document.getElementById("detailName").textContent=t.name;
@@ -525,32 +461,27 @@ function openTicket(id){
  document.getElementById("detailAssigned").textContent=t.assigned;
  document.getElementById("detailDate").textContent=t.date;
  document.getElementById("detailStatus").value=t.status;
-
  renderMessages(t);
  renderTimeline(t);
-
  attachmentNames=[];
  document.getElementById("messageFile").value="";
  document.getElementById("attachmentArea").hidden=true;
  document.getElementById("messageInput").value="";
-
  showPage("detail");
 }
 
 function renderMessages(t){
  const list=document.getElementById("messageList");
  const messages=t.messages||[];
-
  if(!messages.length){
  list.innerHTML=`<div class="empty">No messages yet. Start the conversation below.</div>`;
  return;
  }
-
  list.innerHTML=messages.map(m=>`
- <div class="message ${m.sender==="Administrator"?"mine":""}">
+ <div class="message ${m.sender==="Administrator"?"mine":m.sender==="Customer Bot"?"bot":""}">
  <div class="avatar">${m.sender==="Administrator"?"AD":"CU"}</div>
  <div class="message-content">
- <strong>${escapeHTML(m.sender)}</strong>
+ <strong>${escapeHTML(m.sender==="Customer Bot"?t.name:m.sender)}</strong>
  <p>${escapeHTML(m.text)}</p>
  ${m.files?.length?`<small>📎 ${m.files.map(escapeHTML).join(", ")}</small>`:""}
  <small>${escapeHTML(m.time)}</small>
@@ -561,10 +492,7 @@ function renderMessages(t){
 
 function renderTimeline(t){
  const list=document.getElementById("timelineList");
- const activities=t.activities||[
- {text:"Ticket created",time:t.date}
- ];
-
+ const activities=t.activities||[{text:"Ticket created",time:t.date}];
  list.innerHTML=activities.map(a=>`
  <div class="timeline-item">
  <div class="timeline-icon">✓</div>
@@ -582,14 +510,92 @@ function escapeHTML(value){
 document.getElementById("messageFile").addEventListener("change",function(){
  attachmentNames=Array.from(this.files).map(f=>f.name);
  const area=document.getElementById("attachmentArea");
-
  if(attachmentNames.length){
  area.hidden=false;
  area.textContent="Selected files: "+attachmentNames.join(", ");
- }else{
- area.hidden=true;
- }
+ }else{area.hidden=true;}
 });
+
+/* CUSTOMER SIMULATOR
+   This is a free rule-based simulator, not a live AI service.
+*/
+function generateCustomerReply(ticket,agentMessage){
+ const msg=agentMessage.toLowerCase();
+ const issue=(ticket.subject+" "+ticket.description).toLowerCase();
+
+ const payment=/(payment|paid|transaction|deduct|order|bank)/.test(issue);
+ const login=/(login|log in|password|sign in|account access)/.test(issue);
+ const refund=/(refund|return|money back)/.test(issue);
+ const invoice=/(invoice|billing|bill|tax)/.test(issue);
+ const verification=/(verification|verify|document|kyc)/.test(issue);
+
+ if(/transaction id|reference number|utr|payment id/.test(msg)){
+  if(payment)return "Sure, I have checked my bank statement. My transaction reference number is TXN458921. Please check it and let me know.";
+  return "I will check the details and share the reference number with you shortly.";
+ }
+
+ if(/screenshot|screen shot|proof|receipt|document/.test(msg)){
+  if(payment)return "Yes, I can share the payment screenshot. The amount was deducted from my account.";
+  if(verification)return "I can share the required document again. Please let me know which document is missing.";
+  return "Sure, I will share the requested screenshot or document. Please give me a moment.";
+ }
+
+ if(/password|reset link|reset password/.test(msg)){
+  if(login)return "I have already tried resetting my password, but I am still unable to log in. Could you please help me?";
+  return "Okay, I will check that and get back to you.";
+ }
+
+ if(/login|log in|sign in|access account/.test(msg)){
+  if(login)return "I tried logging in again, but the same issue is happening. I am still unable to access my account.";
+  return "I can access my account now. Thank you for checking.";
+ }
+
+ if(/refund|credited|credit back/.test(msg)){
+  if(refund)return "I have not received the refund in my bank account yet. Could you please share the refund reference number?";
+  return "Thank you for the update. Please let me know if anything else is required.";
+ }
+
+ if(/invoice|billing|bill/.test(msg)){
+  if(invoice)return "The invoice still appears to have incorrect billing details. Could you please send me the corrected invoice?";
+  return "Thank you. I will check the updated invoice.";
+ }
+
+ if(/verification|verify|kyc/.test(msg)){
+  if(verification)return "I have submitted my details, but my account is still showing verification pending. Please help me.";
+  return "Okay, I will check the verification status.";
+ }
+
+ if(/wait|waiting|allow some time|few minutes|investigat|checking|check with/.test(msg)){
+  return "Okay, I will wait for your update. Please keep me informed about the progress.";
+ }
+
+ if(/resolved|fixed|solved|completed/.test(msg)){
+  return "Thank you for the update. I will check from my side and confirm whether the issue is completely resolved.";
+ }
+
+ if(/hello|hi |good morning|good afternoon|good evening/.test(msg)){
+  if(payment)return "Hello. My payment was deducted, but my order is still showing unpaid. Could you please help me?";
+  if(login)return "Hello. I am still unable to log in to my account. Please help me resolve this.";
+  if(refund)return "Hello. I would like to know the current status of my refund.";
+  if(invoice)return "Hello. I noticed incorrect information on my invoice. Could you please help me?";
+  if(verification)return "Hello. My account verification is still pending. Could you please check it?";
+  return "Hello. Thank you for responding. I need your help with my issue.";
+ }
+
+ const replies=[
+ "I understand. Could you please help me resolve this as soon as possible?",
+ "I have tried the suggested steps, but the issue is still happening.",
+ "Thank you for your response. Is there anything else I need to do from my side?",
+ "Could you please provide an update? I am waiting for a resolution.",
+ "I appreciate your help. Please let me know the next steps.",
+ "I am still facing the issue. Could you please check this again?"
+ ];
+
+ if(!ticket.botReplyCount)ticket.botReplyCount=0;
+ const reply=replies[ticket.botReplyCount%replies.length];
+ ticket.botReplyCount++;
+ return reply;
+}
 
 function sendMessage(){
  const t=tickets.find(x=>x.id===selectedId);
@@ -622,35 +628,61 @@ function sendMessage(){
 
  renderMessages(t);
  renderTimeline(t);
+
+ // Show customer typing indicator.
+ const list=document.getElementById("messageList");
+ const typing=document.createElement("div");
+ typing.className="typing-indicator";
+ typing.id="customerTyping";
+ typing.textContent=t.name+" is typing...";
+ list.appendChild(typing);
+
+ // Simulate customer response after a short delay.
+ if(replyTimers[t.id])clearTimeout(replyTimers[t.id]);
+
+ replyTimers[t.id]=setTimeout(()=>{
+  const currentTicket=tickets.find(x=>x.id===t.id);
+  if(!currentTicket)return;
+
+  const reply=generateCustomerReply(currentTicket,text);
+
+  if(!currentTicket.messages)currentTicket.messages=[];
+
+  currentTicket.messages.push({
+   sender:"Customer Bot",
+   text:reply,
+   time:timeNow()
+  });
+
+  addActivity(currentTicket,"Customer replied to Administrator");
+  saveData();
+
+  if(selectedId===currentTicket.id){
+   renderMessages(currentTicket);
+   renderTimeline(currentTicket);
+  }
+  delete replyTimers[t.id];
+ },1400);
 }
 
 function updateStatus(){
  const t=tickets.find(x=>x.id===selectedId);
  if(!t)return;
-
  const oldStatus=t.status;
  const newStatus=document.getElementById("detailStatus").value;
-
  if(oldStatus===newStatus)return;
-
  t.status=newStatus;
  addActivity(t,"Status changed from "+oldStatus+" to "+newStatus);
-
  saveData();
  refresh();
-
- document.getElementById("detailBadges").innerHTML=
- badge(t.status,"status")+" "+badge(t.priority,"priority");
-
+ document.getElementById("detailBadges").innerHTML=badge(t.status,"status")+" "+badge(t.priority,"priority");
  renderTimeline(t);
 }
 
 document.getElementById("ticketForm").addEventListener("submit",e=>{
  e.preventDefault();
-
  const next=tickets.length?Math.max(...tickets.map(t=>t.id))+1:1;
  const code="TK-"+(1000+next);
-
  const ticket={
  id:next,
  code,
@@ -665,7 +697,6 @@ document.getElementById("ticketForm").addEventListener("submit",e=>{
  messages:[],
  activities:[{text:"Ticket created",time:timeNow()}]
  };
-
  tickets.unshift(ticket);
  saveData();
  e.target.reset();
