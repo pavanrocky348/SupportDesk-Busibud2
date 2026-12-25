@@ -6,36 +6,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SupportDesk | Busibud</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-/* Conversation panel */
-.conversation{margin-top:22px;border-top:1px solid #eee;padding-top:20px}
-.message-list{display:grid;gap:16px;margin:18px 0}
-.message{display:flex;gap:10px;align-items:flex-start}
-.message-content{background:#f7f7f8;border-radius:12px;padding:13px;flex:1}
-.message-content strong{font-size:11px}
-.message-content p{font-size:12px;color:#666;line-height:1.6;margin-top:7px}
-.message-content small{font-size:9px;color:#aaa;display:block;margin-top:8px}
-.message.mine .message-content{background:#fff0e7}
-.message-compose{border:1px solid #eee;border-radius:12px;padding:12px;margin-top:15px}
-.message-compose textarea{width:100%;border:0;outline:none;resize:vertical;min-height:65px;font-size:12px}
-.compose-actions{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
-.attach-btn{border:0;background:#f5f5f5;padding:9px 12px;border-radius:8px;font-size:11px}
-.timeline{margin-top:22px;border-top:1px solid #eee;padding-top:20px}
-.timeline-item{display:flex;gap:12px;margin:17px 0}
-.timeline-icon{width:28px;height:28px;background:#fff0e7;color:#e86b2d;border-radius:50%;display:grid;place-items:center;font-size:12px}
-.timeline-item strong{font-size:11px}
-.timeline-item small{display:block;color:#999;font-size:10px;margin-top:5px}
-.attachment-area{padding:13px;background:#fafafa;border:1px dashed #ddd;border-radius:10px;margin-top:18px;font-size:11px;color:#888}
-  <style>
-:root {
-  --orange:#f47738;
-  --orange-dark:#df6025;
-  --orange-light:#fff0e7;
-  --ink:#252525;
-  --muted:#858585;
-  --bg:#f7f7f8;
-  --white:#fff;
-  --line:#eeeeef;
-  --sidebar:#242323;
+
+<style>
+:root{
+--orange:#f47738;--orange-dark:#df6025;--orange-light:#fff0e7;
+--ink:#252525;--muted:#858585;--bg:#f7f7f8;--white:#fff;
+--line:#eeeeef;--sidebar:#242323;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink)}
@@ -47,17 +23,16 @@ button{cursor:pointer}
 .brand-icon{width:39px;height:39px;background:var(--orange);border-radius:12px;display:grid;place-items:center;font-size:21px;font-weight:800}
 .brand h2{font-size:18px;letter-spacing:-.6px}
 .brand small{display:block;color:#aaa;font-size:10px;margin-top:4px}
-.nav-title{font-size:10px;color:#888;text-transform:uppercase;letter-spacing:1.5px;padding:12px 12px}
+.nav-title{font-size:10px;color:#888;text-transform:uppercase;letter-spacing:1.5px;padding:12px}
 .nav{display:grid;gap:6px}
 .nav button{border:0;background:transparent;color:#bbb;text-align:left;padding:13px 12px;border-radius:9px;display:flex;align-items:center;gap:13px;font-size:13px;font-weight:500}
 .nav button .ico{font-size:17px;width:20px;text-align:center}
 .nav button:hover{background:#343333;color:#fff}
 .nav button.active{background:var(--orange);color:#fff}
 .nav .count{margin-left:auto;background:#494747;color:#eee;border-radius:20px;padding:3px 8px;font-size:10px}
-.nav button.active .count{background:#fff3;color:white}
 .sidebar-bottom{margin-top:auto;border-top:1px solid #444;padding:18px 8px 0}
 .profile{display:flex;align-items:center;gap:10px}
-.avatar{width:37px;height:37px;border-radius:50%;background:#ffbd91;color:#71350e;display:grid;place-items:center;font-weight:800;font-size:13px}
+.avatar{width:37px;height:37px;border-radius:50%;background:#ffbd91;color:#71350e;display:grid;place-items:center;font-weight:800;font-size:13px;flex-shrink:0}
 .profile strong{font-size:12px;display:block}
 .profile small{font-size:10px;color:#aaa}
 .main{margin-left:250px;width:calc(100% - 250px);padding:28px 34px 50px;max-width:1600px}
@@ -74,7 +49,7 @@ button{cursor:pointer}
 .btn{border:0;background:var(--orange);color:white;padding:12px 17px;border-radius:9px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
 .btn:hover{background:var(--orange-dark)}
 .btn.secondary{background:white;color:#444;border:1px solid var(--line)}
-.welcome{background:linear-gradient(110deg,#e9672d,#ff9b5c);color:white;border-radius:17px;padding:27px 30px;margin-bottom:23px;display:flex;justify-content:space-between;align-items:center;overflow:hidden;position:relative}
+.welcome{background:linear-gradient(110deg,#e9672d,#ff9b5c);color:white;border-radius:17px;padding:27px 30px;margin-bottom:23px;display:flex;justify-content:space-between;align-items:center}
 .welcome h2{font-size:22px;letter-spacing:-.7px}
 .welcome p{font-size:12px;color:#fff0e8;margin-top:9px}
 .welcome-art{font-size:65px;opacity:.8;padding-right:20px}
@@ -138,167 +113,246 @@ tr:last-child td{border-bottom:0}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange)}
 .form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:23px}
 .detail-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
-.detail-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.detail-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0}
 .detail-card h3{font-size:14px;margin-bottom:17px}
 .detail-card p{font-size:12px;color:#777;line-height:1.8}
 .detail-meta{display:grid;gap:15px}
 .detail-meta div{border-bottom:1px solid var(--line);padding-bottom:12px}
 .detail-meta small{display:block;color:#999;font-size:10px;margin-bottom:6px}
 .detail-meta strong{font-size:12px}
-.empty{text-align:center;padding:35px;color:#999;font-size:12px}
+.empty{text-align:center;padding:25px;color:#999;font-size:12px}
+
+/* Conversation */
+.conversation{margin-top:22px;border-top:1px solid #eee;padding-top:20px}
+.message-list{display:grid;gap:15px;margin:18px 0}
+.message{display:flex;gap:10px;align-items:flex-start}
+.message-content{background:#f7f7f8;border-radius:12px;padding:13px;flex:1;min-width:0}
+.message-content strong{font-size:11px}
+.message-content p{font-size:12px;color:#666;line-height:1.6;margin-top:7px;overflow-wrap:anywhere}
+.message-content small{font-size:9px;color:#aaa;display:block;margin-top:8px}
+.message.mine .message-content{background:#fff0e7}
+.message-compose{border:1px solid #eee;border-radius:12px;padding:12px;margin-top:15px}
+.message-compose textarea{width:100%;border:0;outline:none;resize:vertical;min-height:65px;font-size:12px}
+.compose-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.attach-btn{border:0;background:#f5f5f5;padding:9px 12px;border-radius:8px;font-size:11px;cursor:pointer}
+.attachment-area{padding:13px;background:#fafafa;border:1px dashed #ddd;border-radius:10px;margin-top:12px;font-size:11px;color:#888;overflow-wrap:anywhere}
+.timeline{margin-top:22px;border-top:1px solid #eee;padding-top:20px}
+.timeline-item{display:flex;gap:12px;margin:17px 0}
+.timeline-icon{width:28px;height:28px;background:#fff0e7;color:#e86b2d;border-radius:50%;display:grid;place-items:center;font-size:12px;flex-shrink:0}
+.timeline-item strong{font-size:11px}
+.timeline-item small{display:block;color:#999;font-size:10px;margin-top:5px}
 .mobile-brand{display:none}
 @media(max-width:900px){
- .sidebar{width:215px}.main{margin-left:215px;width:calc(100% - 215px);padding:24px 20px}
- .stats{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}
+.sidebar{width:215px}
+.main{margin-left:215px;width:calc(100% - 215px);padding:24px 20px}
+.stats{grid-template-columns:repeat(2,1fr)}
+.content-grid{grid-template-columns:1fr}
 }
 @media(max-width:600px){
- .sidebar{width:100%;height:67px;inset:auto 0 0 0;padding:6px 5px;display:block}
- .brand,.nav-title,.sidebar-bottom{display:none}
- .nav{display:flex;justify-content:space-around;gap:0;height:100%;align-items:center}
- .nav button{padding:8px 5px;flex:1;flex-direction:column;gap:3px;font-size:9px;border-radius:8px}
- .nav button .ico{font-size:17px}
- .nav button .count{display:none}
- .main{margin:0;width:100%;padding:20px 14px 90px}
- .topbar{margin-bottom:23px}
- .top-actions .icon-btn{width:34px;height:34px}
- .page-heading h1{font-size:21px}
- .page-heading{align-items:flex-start}
- .welcome{padding:22px 18px}
- .welcome h2{font-size:18px}
- .welcome-art{font-size:45px;padding:0}
- .stats{gap:10px}
- .stat{padding:14px}
- .stat h2{font-size:23px}
- .stat-label{font-size:10px}
- .panel,.table-panel{padding:15px}
- .form-panel{padding:17px}
- .form-grid{grid-template-columns:1fr}
- .field.full{grid-column:auto}
- .detail-layout{grid-template-columns:1fr}
- .page-heading .btn{padding:10px;font-size:10px}
+.sidebar{width:100%;height:67px;inset:auto 0 0 0;padding:6px 5px;display:block}
+.brand,.nav-title,.sidebar-bottom{display:none}
+.nav{display:flex;justify-content:space-around;gap:0;height:100%;align-items:center}
+.nav button{padding:8px 5px;flex:1;flex-direction:column;gap:3px;font-size:9px;border-radius:8px}
+.nav button .ico{font-size:17px}
+.nav button .count{display:none}
+.main{margin:0;width:100%;padding:20px 14px 90px}
+.topbar{margin-bottom:23px}
+.top-actions .icon-btn{width:34px;height:34px}
+.page-heading h1{font-size:21px}
+.page-heading{align-items:flex-start}
+.welcome{padding:22px 18px}
+.welcome h2{font-size:18px}
+.welcome-art{font-size:45px;padding:0}
+.stats{gap:10px}
+.stat{padding:14px}
+.stat h2{font-size:23px}
+.stat-label{font-size:10px}
+.panel,.table-panel{padding:15px}
+.form-panel{padding:17px}
+.form-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.detail-layout{grid-template-columns:1fr}
+.page-heading .btn{padding:10px;font-size:10px}
+.detail-card{padding:16px}
+.compose-actions{flex-wrap:wrap}
 }
 </style>
 </head>
+
 <body>
 <div class="app">
+
 <aside class="sidebar">
-  <div class="brand">
-    <div class="brand-icon">S</div>
-    <div><h2>SupportDesk</h2><small>BUSIBUD WORKSPACE</small></div>
-  </div>
-  <div class="nav-title">Workspace</div>
-  <nav class="nav">
-    <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
-    <button data-page="tickets"><span class="ico">▤</span>All Tickets <span class="count" id="allCount">6</span></button>
-    <button data-page="mine"><span class="ico">♙</span>Assigned to Me</button>
-    <button data-page="pending"><span class="ico">◷</span>Pending</button>
-    <button data-page="resolved"><span class="ico">✓</span>Resolved</button>
-    <div class="nav-title">Management</div>
-    <button data-page="create"><span class="ico">＋</span>Create Ticket</button>
-  </nav>
-  <div class="sidebar-bottom">
-    <div class="profile"><div class="avatar">AD</div><div><strong>Administrator</strong><small>Support Manager</small></div></div>
-  </div>
+<div class="brand">
+<div class="brand-icon">S</div>
+<div><h2>SupportDesk</h2><small>BUSIBUD WORKSPACE</small></div>
+</div>
+<div class="nav-title">Workspace</div>
+<nav class="nav">
+<button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+<button data-page="tickets"><span class="ico">▤</span>All Tickets <span class="count" id="allCount">6</span></button>
+<button data-page="mine"><span class="ico">♙</span>Assigned to Me</button>
+<button data-page="pending"><span class="ico">◷</span>Pending</button>
+<button data-page="resolved"><span class="ico">✓</span>Resolved</button>
+<div class="nav-title">Management</div>
+<button data-page="create"><span class="ico">＋</span>Create Ticket</button>
+</nav>
+<div class="sidebar-bottom">
+<div class="profile"><div class="avatar">AD</div><div><strong>Administrator</strong><small>Support Manager</small></div></div>
+</div>
 </aside>
 
 <main class="main">
-  <header class="topbar">
-    <div class="breadcrumb">Workspace / <strong id="crumb">Dashboard</strong></div>
-    <div class="top-actions"><button class="icon-btn" title="Notifications">♧</button><div class="avatar">AD</div></div>
-  </header>
+<header class="topbar">
+<div class="breadcrumb">Workspace / <strong id="crumb">Dashboard</strong></div>
+<div class="top-actions"><button class="icon-btn" title="Notifications">♧</button><div class="avatar">AD</div></div>
+</header>
 
-  <section class="page active" id="dashboard">
-    <div class="welcome">
-      <div><h2>Good afternoon, Administrator! 👋</h2><p>Here's what's happening with your support workspace today.</p></div>
-      <div class="welcome-art">✳</div>
-    </div>
-    <div class="stats">
-      <div class="stat"><div class="stat-top"><span class="stat-label">Total Tickets</span><span class="stat-icon orange">▤</span></div><h2 id="totalStat">6</h2><small>All support requests</small></div>
-      <div class="stat"><div class="stat-top"><span class="stat-label">Open Tickets</span><span class="stat-icon purple">◷</span></div><h2 id="openStat">3</h2><small>Awaiting action</small></div>
-      <div class="stat"><div class="stat-top"><span class="stat-label">Pending Tickets</span><span class="stat-icon blue">◉</span></div><h2 id="pendingStat">1</h2><small>Waiting for response</small></div>
-      <div class="stat"><div class="stat-top"><span class="stat-label">Resolved</span><span class="stat-icon green">✓</span></div><h2 id="resolvedStat">2</h2><small>Successfully completed</small></div>
-    </div>
-    <div class="content-grid">
-      <div class="panel">
-        <div class="panel-head"><h3>Ticket Overview</h3><span style="font-size:10px;color:#999">This week</span></div>
-        <div class="chart">
-          <div class="bar-group"><div class="bar" style="height:42%"></div><span class="bar-label">Mon</span></div>
-          <div class="bar-group"><div class="bar" style="height:68%"></div><span class="bar-label">Tue</span></div>
-          <div class="bar-group"><div class="bar highlight" style="height:85%"></div><span class="bar-label">Wed</span></div>
-          <div class="bar-group"><div class="bar" style="height:54%"></div><span class="bar-label">Thu</span></div>
-          <div class="bar-group"><div class="bar" style="height:72%"></div><span class="bar-label">Fri</span></div>
-          <div class="bar-group"><div class="bar" style="height:36%"></div><span class="bar-label">Sat</span></div>
-          <div class="bar-group"><div class="bar" style="height:25%"></div><span class="bar-label">Sun</span></div>
-        </div>
-        <div class="legend"><span>Created tickets</span><span>Resolved tickets</span></div>
-      </div>
-      <div class="panel">
-        <div class="panel-head"><h3>Recent Activity</h3><a onclick="showPage('tickets')">View all</a></div>
-        <div class="activity">
-          <div class="activity-item"><div class="activity-dot">＋</div><div><strong>New ticket created</strong><p>Customer reported a payment issue.</p><small>Recently</small></div></div>
-          <div class="activity-item"><div class="activity-dot">✓</div><div><strong>Ticket resolved</strong><p>Account access issue was resolved.</p><small>Today</small></div></div>
-          <div class="activity-item"><div class="activity-dot">✉</div><div><strong>Customer message</strong><p>A customer replied to a support request.</p><small>Today</small></div></div>
-        </div>
-      </div>
-    </div>
-    <div class="table-panel">
-      <div class="panel-head"><h3>Recent Tickets</h3><a onclick="showPage('tickets')">View all tickets →</a></div>
-      <div class="table-wrap"><table><thead><tr><th>TICKET</th><th>CUSTOMER</th><th>PRIORITY</th><th>STATUS</th><th>DATE</th></tr></thead><tbody id="recentRows"></tbody></table></div>
-    </div>
-  </section>
+<section class="page active" id="dashboard">
+<div class="welcome">
+<div><h2>Good afternoon, Administrator! 👋</h2><p>Here's what's happening with your support workspace today.</p></div>
+<div class="welcome-art">✳</div>
+</div>
 
-  <section class="page" id="tickets">
-    <div class="page-heading"><div><h1>All Tickets</h1><p>Manage and track all customer support requests.</p></div><button class="btn" onclick="showPage('create')">＋ Create Ticket</button></div>
-    <div class="table-panel">
-      <div class="filters"><input id="search" placeholder="Search tickets or customers..." oninput="renderTickets()"><select id="statusFilter" onchange="renderTickets()"><option value="">All statuses</option><option>Open</option><option>Pending</option><option>Resolved</option></select><select id="priorityFilter" onchange="renderTickets()"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select></div>
-      <div class="table-wrap"><table><thead><tr><th>TICKET</th><th>CUSTOMER</th><th>PRIORITY</th><th>STATUS</th><th>ASSIGNED TO</th><th>DATE</th><th>ACTION</th></tr></thead><tbody id="ticketRows"></tbody></table></div>
-    </div>
-  </section>
+<div class="stats">
+<div class="stat"><div class="stat-top"><span class="stat-label">Total Tickets</span><span class="stat-icon orange">▤</span></div><h2 id="totalStat">6</h2><small>All support requests</small></div>
+<div class="stat"><div class="stat-top"><span class="stat-label">Open Tickets</span><span class="stat-icon purple">◷</span></div><h2 id="openStat">3</h2><small>Awaiting action</small></div>
+<div class="stat"><div class="stat-top"><span class="stat-label">Pending Tickets</span><span class="stat-icon blue">◉</span></div><h2 id="pendingStat">1</h2><small>Waiting for response</small></div>
+<div class="stat"><div class="stat-top"><span class="stat-label">Resolved</span><span class="stat-icon green">✓</span></div><h2 id="resolvedStat">2</h2><small>Successfully completed</small></div>
+</div>
 
-  <section class="page" id="mine">
-    <div class="page-heading"><div><h1>Assigned to Me</h1><p>Tickets currently assigned to your workspace.</p></div></div>
-    <div class="table-panel"><div class="table-wrap"><table><thead><tr><th>TICKET</th><th>CUSTOMER</th><th>PRIORITY</th><th>STATUS</th><th>DATE</th><th>ACTION</th></tr></thead><tbody id="mineRows"></tbody></table></div></div>
-  </section>
+<div class="content-grid">
+<div class="panel">
+<div class="panel-head"><h3>Ticket Overview</h3><span style="font-size:10px;color:#999">This week</span></div>
+<div class="chart">
+<div class="bar-group"><div class="bar" style="height:42%"></div><span class="bar-label">Mon</span></div>
+<div class="bar-group"><div class="bar" style="height:68%"></div><span class="bar-label">Tue</span></div>
+<div class="bar-group"><div class="bar highlight" style="height:85%"></div><span class="bar-label">Wed</span></div>
+<div class="bar-group"><div class="bar" style="height:54%"></div><span class="bar-label">Thu</span></div>
+<div class="bar-group"><div class="bar" style="height:72%"></div><span class="bar-label">Fri</span></div>
+<div class="bar-group"><div class="bar" style="height:36%"></div><span class="bar-label">Sat</span></div>
+<div class="bar-group"><div class="bar" style="height:25%"></div><span class="bar-label">Sun</span></div>
+</div>
+<div class="legend"><span>Created tickets</span><span>Resolved tickets</span></div>
+</div>
 
-  <section class="page" id="pending">
-    <div class="page-heading"><div><h1>Pending Tickets</h1><p>Requests waiting for a response or further action.</p></div></div>
-    <div class="table-panel"><div class="table-wrap"><table><thead><tr><th>TICKET</th><th>CUSTOMER</th><th>PRIORITY</th><th>STATUS</th><th>DATE</th><th>ACTION</th></tr></thead><tbody id="pendingRows"></tbody></table></div></div>
-  </section>
+<div class="panel">
+<div class="panel-head"><h3>Recent Activity</h3><a onclick="showPage('tickets')">View all</a></div>
+<div class="activity">
+<div class="activity-item"><div class="activity-dot">＋</div><div><strong>New ticket created</strong><p>Customer reported a payment issue.</p><small>Recently</small></div></div>
+<div class="activity-item"><div class="activity-dot">✓</div><div><strong>Ticket resolved</strong><p>Account access issue was resolved.</p><small>Today</small></div></div>
+<div class="activity-item"><div class="activity-dot">✉</div><div><strong>Customer message</strong><p>A customer replied to a support request.</p><small>Today</small></div></div>
+</div>
+</div>
+</div>
 
-  <section class="page" id="resolved">
-    <div class="page-heading"><div><h1>Resolved Tickets</h1><p>Successfully completed customer requests.</p></div></div>
-    <div class="table-panel"><div class="table-wrap"><table><thead><tr><th>TICKET</th><th>CUSTOMER</th><th>PRIORITY</th><th>STATUS</th><th>DATE</th><th>ACTION</th></tr></thead><tbody id="resolvedRows"></tbody></table></div></div>
-  </section>
+<div class="table-panel">
+<div class="panel-head"><h3>Recent Tickets</h3><a onclick="showPage('tickets')">View all tickets →</a></div>
+<div class="table-wrap"><table><thead><tr><th>TICKET</th><th>CUSTOMER</th><th>PRIORITY</th><th>STATUS</th><th>DATE</th></tr></thead><tbody id="recentRows"></tbody></table></div>
+</div>
+</section>
 
-  <section class="page" id="create">
-    <div class="page-heading"><div><h1>Create New Ticket</h1><p>Enter customer details and describe the support request.</p></div></div>
-    <div class="form-panel">
-      <form id="ticketForm">
-        <div class="form-grid">
-          <div class="field"><label>Customer Name *</label><input id="customerName" required placeholder="Enter customer name"></div>
-          <div class="field"><label>Customer Email *</label><input id="customerEmail" type="email" required placeholder="customer@email.com"></div>
-          <div class="field full"><label>Ticket Subject *</label><input id="subject" required placeholder="Briefly describe the issue"></div>
-          <div class="field"><label>Priority</label><select id="priority"><option>Medium</option><option>High</option><option>Low</option></select></div>
-          <div class="field"><label>Initial Status</label><select id="newStatus"><option>Open</option><option>Pending</option></select></div>
-          <div class="field full"><label>Description *</label><textarea id="description" required placeholder="Describe the customer's issue in detail..."></textarea></div>
-        </div>
-        <div class="form-actions"><button type="button" class="btn secondary" onclick="showPage('dashboard')">Cancel</button><button class="btn" type="submit">Create Ticket →</button></div>
-      </form>
-    </div>
-  </section>
+<section class="page" id="tickets">
+<div class="page-heading"><div><h1>All Tickets</h1><p>Manage and track all customer support requests.</p></div><button class="btn" onclick="showPage('create')">＋ Create Ticket</button></div>
+<div class="table-panel">
+<div class="filters">
+<input id="search" placeholder="Search tickets or customers..." oninput="renderTickets()">
+<select id="statusFilter" onchange="renderTickets()"><option value="">All statuses</option><option>Open</option><option>Pending</option><option>Resolved</option></select>
+<select id="priorityFilter" onchange="renderTickets()"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select>
+</div>
+<div class="table-wrap"><table><thead><tr><th>TICKET</th><th>CUSTOMER</th><th>PRIORITY</th><th>STATUS</th><th>ASSIGNED TO</th><th>DATE</th><th>ACTION</th></tr></thead><tbody id="ticketRows"></tbody></table></div>
+</div>
+</section>
 
-  <section class="page" id="detail">
-    <div class="page-heading"><div><h1>Ticket Details</h1><p>Review customer information and ticket status.</p></div><button class="btn secondary" onclick="showPage('tickets')">← Back to tickets</button></div>
-    <div class="detail-layout">
-      <div class="detail-card"><h3 id="detailSubject">Ticket subject</h3><div id="detailBadges" style="margin-bottom:18px"></div><p id="detailDescription"></p><div style="margin-top:25px;border-top:1px solid #eee;padding-top:18px"><h3>Conversation</h3><div class="empty">No messages yet. Messaging will be connected in the next development phase.</div></div></div>
-      <div class="detail-card"><h3>Customer Information</h3><div class="detail-meta"><div><small>Ticket ID</small><strong id="detailId"></strong></div><div><small>Customer Name</small><strong id="detailName"></strong></div><div><small>Email Address</small><strong id="detailEmail"></strong></div><div><small>Assigned To</small><strong id="detailAssigned"></strong></div><div><small>Created Date</small><strong id="detailDate"></strong></div></div><div style="margin-top:20px"><label style="font-size:11px;font-weight:700">Update Status</label><select id="detailStatus" onchange="updateStatus()" style="width:100%;padding:11px;margin-top:8px;border:1px solid #eee;border-radius:8px"><option>Open</option><option>Pending</option><option>Resolved</option></select></div></div>
-    </div>
-  </section>
+<section class="page" id="mine">
+<div class="page-heading"><div><h1>Assigned to Me</h1><p>Tickets currently assigned to your workspace.</p></div></div>
+<div class="table-panel"><div class="table-wrap"><table><thead><tr><th>TICKET</th><th>CUSTOMER</th><th>PRIORITY</th><th>STATUS</th><th>DATE</th><th>ACTION</th></tr></thead><tbody id="mineRows"></tbody></table></div></div>
+</section>
+
+<section class="page" id="pending">
+<div class="page-heading"><div><h1>Pending Tickets</h1><p>Requests waiting for a response or further action.</p></div></div>
+<div class="table-panel"><div class="table-wrap"><table><thead><tr><th>TICKET</th><th>CUSTOMER</th><th>PRIORITY</th><th>STATUS</th><th>DATE</th><th>ACTION</th></tr></thead><tbody id="pendingRows"></tbody></table></div></div>
+</section>
+
+<section class="page" id="resolved">
+<div class="page-heading"><div><h1>Resolved Tickets</h1><p>Successfully completed customer requests.</p></div></div>
+<div class="table-panel"><div class="table-wrap"><table><thead><tr><th>TICKET</th><th>CUSTOMER</th><th>PRIORITY</th><th>STATUS</th><th>DATE</th><th>ACTION</th></tr></thead><tbody id="resolvedRows"></tbody></table></div></div>
+</section>
+
+<section class="page" id="create">
+<div class="page-heading"><div><h1>Create New Ticket</h1><p>Enter customer details and describe the support request.</p></div></div>
+<div class="form-panel">
+<form id="ticketForm">
+<div class="form-grid">
+<div class="field"><label>Customer Name *</label><input id="customerName" required placeholder="Enter customer name"></div>
+<div class="field"><label>Customer Email *</label><input id="customerEmail" type="email" required placeholder="customer@email.com"></div>
+<div class="field full"><label>Ticket Subject *</label><input id="subject" required placeholder="Briefly describe the issue"></div>
+<div class="field"><label>Priority</label><select id="priority"><option>Medium</option><option>High</option><option>Low</option></select></div>
+<div class="field"><label>Initial Status</label><select id="newStatus"><option>Open</option><option>Pending</option></select></div>
+<div class="field full"><label>Description *</label><textarea id="description" required placeholder="Describe the customer's issue in detail..."></textarea></div>
+</div>
+<div class="form-actions"><button type="button" class="btn secondary" onclick="showPage('dashboard')">Cancel</button><button class="btn" type="submit">Create Ticket →</button></div>
+</form>
+</div>
+</section>
+
+<section class="page" id="detail">
+<div class="page-heading"><div><h1>Ticket Details</h1><p>Review customer information and ticket status.</p></div><button class="btn secondary" onclick="showPage('tickets')">← Back to tickets</button></div>
+
+<div class="detail-layout">
+<div class="detail-card">
+<h3 id="detailSubject">Ticket subject</h3>
+<div id="detailBadges" style="margin-bottom:18px"></div>
+<p id="detailDescription"></p>
+
+<div class="conversation">
+<h3>Customer Conversation</h3>
+<div class="message-list" id="messageList"></div>
+
+<div class="message-compose">
+<textarea id="messageInput" placeholder="Write a reply to the customer..."></textarea>
+<div class="compose-actions">
+<label class="attach-btn">📎 Attach file
+<input type="file" id="messageFile" hidden>
+</label>
+<button class="btn" type="button" onclick="sendMessage()">Send Message ➤</button>
+</div>
+<div id="attachmentArea" class="attachment-area" hidden></div>
+</div>
+</div>
+
+<div class="timeline">
+<h3>Ticket Activity</h3>
+<div id="timelineList"></div>
+</div>
+</div>
+
+<div class="detail-card">
+<h3>Customer Information</h3>
+<div class="detail-meta">
+<div><small>Ticket ID</small><strong id="detailId"></strong></div>
+<div><small>Customer Name</small><strong id="detailName"></strong></div>
+<div><small>Email Address</small><strong id="detailEmail"></strong></div>
+<div><small>Assigned To</small><strong id="detailAssigned"></strong></div>
+<div><small>Created Date</small><strong id="detailDate"></strong></div>
+</div>
+<div style="margin-top:20px">
+<label style="font-size:11px;font-weight:700">Update Status</label>
+<select id="detailStatus" onchange="updateStatus()" style="width:100%;padding:11px;margin-top:8px;border:1px solid #eee;border-radius:8px">
+<option>Open</option><option>Pending</option><option>Resolved</option>
+</select>
+</div>
+</div>
+</div>
+</section>
+
 </main>
 </div>
 
 <script>
-let tickets=[
+const STORAGE_KEY="busibud_supportdesk_v2";
+
+const initialTickets=[
 {id:1,code:"TK-1001",name:"Rahul Sharma",email:"rahul@example.com",subject:"Payment not processed",description:"My recent payment was deducted but the order is still showing unpaid. Please check and help me resolve this.",priority:"High",status:"Open",assigned:"Administrator",date:"25 Dec 2026"},
 {id:2,code:"TK-1002",name:"Priya Reddy",email:"priya@example.com",subject:"Unable to login to account",description:"I am unable to access my account even after resetting my password.",priority:"Medium",status:"Pending",assigned:"Administrator",date:"25 Dec 2026"},
 {id:3,code:"TK-1003",name:"Arjun Kumar",email:"arjun@example.com",subject:"Refund request",description:"I would like an update on my refund request.",priority:"Low",status:"Resolved",assigned:"Administrator",date:"24 Dec 2026"},
@@ -306,51 +360,127 @@ let tickets=[
 {id:5,code:"TK-1005",name:"Vikram Singh",email:"vikram@example.com",subject:"Incorrect invoice details",description:"The invoice contains incorrect billing information.",priority:"Medium",status:"Resolved",assigned:"Administrator",date:"23 Dec 2026"},
 {id:6,code:"TK-1006",name:"Ananya Das",email:"ananya@example.com",subject:"Request for account update",description:"I need assistance updating my account information.",priority:"Low",status:"Open",assigned:"Administrator",date:"23 Dec 2026"}
 ];
+
+let tickets=[];
 let selectedId=null;
+let attachmentNames=[];
+
+function loadData(){
+ try{
+ const saved=localStorage.getItem(STORAGE_KEY);
+ tickets=saved?JSON.parse(saved):initialTickets;
+ if(!Array.isArray(tickets))tickets=initialTickets;
+ }catch(error){tickets=initialTickets;}
+}
+
+function saveData(){
+ try{
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(tickets));
+ }catch(error){
+ console.warn("Browser storage unavailable",error);
+ }
+}
+
+function timeNow(){
+ return new Date().toLocaleString("en-IN",{
+ day:"2-digit",month:"short",year:"numeric",
+ hour:"2-digit",minute:"2-digit"
+ });
+}
+
 function badge(value,type){
- let cls=type==="status"?"status-"+value.toLowerCase():"priority-"+value.toLowerCase();
+ const cls=type==="status"?"status-"+value.toLowerCase():"priority-"+value.toLowerCase();
  return `<span class="badge ${cls}">${value}</span>`;
 }
+
 function row(t,showAssigned=false){
- return `<tr><td><div class="ticket-title">${t.subject}</div><div class="ticket-id">${t.code}</div></td><td><div class="customer"><div class="mini-avatar">${t.name.split(" ").map(x=>x[0]).slice(0,2).join("")}</div>${t.name}</div></td><td>${badge(t.priority,"priority")}</td><td>${badge(t.status,"status")}</td>${showAssigned?`<td>${t.assigned}</td>`:""}<td>${t.date}</td><td><button class="btn secondary" style="padding:7px 10px" onclick="openTicket(${t.id})">View</button></td></tr>`;
+ const initials=t.name.split(" ").map(x=>x[0]).slice(0,2).join("");
+ return `<tr>
+ <td><div class="ticket-title">${t.subject}</div><div class="ticket-id">${t.code}</div></td>
+ <td><div class="customer"><div class="mini-avatar">${initials}</div>${t.name}</div></td>
+ <td>${badge(t.priority,"priority")}</td>
+ <td>${badge(t.status,"status")}</td>
+ ${showAssigned?`<td>${t.assigned}</td>`:""}
+ <td>${t.date}</td>
+ <td><button class="btn secondary" style="padding:7px 10px" onclick="openTicket(${t.id})">View</button></td>
+ </tr>`;
 }
+
 function renderTickets(){
  const q=(document.getElementById("search")?.value||"").toLowerCase();
  const s=document.getElementById("statusFilter")?.value||"";
  const p=document.getElementById("priorityFilter")?.value||"";
- let filtered=tickets.filter(t=>(t.subject+" "+t.name+" "+t.code).toLowerCase().includes(q)&&(!s||t.status===s)&&(!p||t.priority===p));
- document.getElementById("ticketRows").innerHTML=filtered.map(t=>row(t,true)).join("")||`<tr><td colspan="7" class="empty">No matching tickets found.</td></tr>`;
+
+ const filtered=tickets.filter(t=>
+ (t.subject+" "+t.name+" "+t.code).toLowerCase().includes(q)&&
+ (!s||t.status===s)&&(!p||t.priority===p)
+ );
+
+ document.getElementById("ticketRows").innerHTML=
+ filtered.map(t=>row(t,true)).join("")||
+ `<tr><td colspan="7" class="empty">No matching tickets found.</td></tr>`;
 }
+
 function fillTable(id,list){
- document.getElementById(id).innerHTML=list.map(t=>row(t)).join("")||`<tr><td colspan="6" class="empty">No tickets here yet.</td></tr>`;
+ document.getElementById(id).innerHTML=
+ list.map(t=>row(t)).join("")||
+ `<tr><td colspan="6" class="empty">No tickets here yet.</td></tr>`;
 }
+
 function refresh(){
  document.getElementById("allCount").textContent=tickets.length;
  document.getElementById("totalStat").textContent=tickets.length;
  document.getElementById("openStat").textContent=tickets.filter(t=>t.status==="Open").length;
  document.getElementById("pendingStat").textContent=tickets.filter(t=>t.status==="Pending").length;
  document.getElementById("resolvedStat").textContent=tickets.filter(t=>t.status==="Resolved").length;
+
  document.getElementById("recentRows").innerHTML=tickets.slice(0,5).map(t=>row(t)).join("");
+
  renderTickets();
  fillTable("mineRows",tickets.filter(t=>t.assigned==="Administrator"));
  fillTable("pendingRows",tickets.filter(t=>t.status==="Pending"));
  fillTable("resolvedRows",tickets.filter(t=>t.status==="Resolved"));
 }
+
 function showPage(page){
  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
  document.getElementById(page).classList.add("active");
- document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===page));
- let labels={dashboard:"Dashboard",tickets:"All Tickets",mine:"Assigned to Me",pending:"Pending",resolved:"Resolved",create:"Create Ticket",detail:"Ticket Details"};
+
+ document.querySelectorAll(".nav button").forEach(x=>
+ x.classList.toggle("active",x.dataset.page===page)
+ );
+
+ const labels={
+ dashboard:"Dashboard",tickets:"All Tickets",mine:"Assigned to Me",
+ pending:"Pending",resolved:"Resolved",create:"Create Ticket",
+ detail:"Ticket Details"
+ };
+
  document.getElementById("crumb").textContent=labels[page];
+
  if(page==="tickets")renderTickets();
  window.scrollTo(0,0);
 }
-document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+
+document.querySelectorAll(".nav button").forEach(b=>{
+ b.addEventListener("click",()=>showPage(b.dataset.page));
+});
+
+function addActivity(ticket,text){
+ if(!ticket.activities)ticket.activities=[];
+ ticket.activities.unshift({text,time:timeNow()});
+}
+
 function openTicket(id){
- let t=tickets.find(x=>x.id===id);if(!t)return;
+ const t=tickets.find(x=>x.id===id);
+ if(!t)return;
+
  selectedId=id;
+
  document.getElementById("detailSubject").textContent=t.subject;
- document.getElementById("detailBadges").innerHTML=badge(t.status,"status")+" "+badge(t.priority,"priority");
+ document.getElementById("detailBadges").innerHTML=
+ badge(t.status,"status")+" "+badge(t.priority,"priority");
+
  document.getElementById("detailDescription").textContent=t.description;
  document.getElementById("detailId").textContent=t.code;
  document.getElementById("detailName").textContent=t.name;
@@ -358,32 +488,155 @@ function openTicket(id){
  document.getElementById("detailAssigned").textContent=t.assigned;
  document.getElementById("detailDate").textContent=t.date;
  document.getElementById("detailStatus").value=t.status;
+
+ renderMessages(t);
+ renderTimeline(t);
+
+ attachmentNames=[];
+ document.getElementById("messageFile").value="";
+ document.getElementById("attachmentArea").hidden=true;
+ document.getElementById("messageInput").value="";
+
  showPage("detail");
 }
-function updateStatus(){
- let t=tickets.find(x=>x.id===selectedId);if(!t)return;
- t.status=document.getElementById("detailStatus").value;
- refresh();
- openTicket(selectedId);
+
+function renderMessages(t){
+ const list=document.getElementById("messageList");
+ const messages=t.messages||[];
+
+ if(!messages.length){
+ list.innerHTML=`<div class="empty">No messages yet. Start the conversation below.</div>`;
+ return;
+ }
+
+ list.innerHTML=messages.map(m=>`
+ <div class="message ${m.sender==="Administrator"?"mine":""}">
+ <div class="avatar">${m.sender==="Administrator"?"AD":"CU"}</div>
+ <div class="message-content">
+ <strong>${escapeHTML(m.sender)}</strong>
+ <p>${escapeHTML(m.text)}</p>
+ ${m.files?.length?`<small>📎 ${m.files.map(escapeHTML).join(", ")}</small>`:""}
+ <small>${escapeHTML(m.time)}</small>
+ </div>
+ </div>
+ `).join("");
 }
+
+function renderTimeline(t){
+ const list=document.getElementById("timelineList");
+ const activities=t.activities||[
+ {text:"Ticket created",time:t.date}
+ ];
+
+ list.innerHTML=activities.map(a=>`
+ <div class="timeline-item">
+ <div class="timeline-icon">✓</div>
+ <div><strong>${escapeHTML(a.text)}</strong><small>${escapeHTML(a.time)}</small></div>
+ </div>
+ `).join("");
+}
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[char]);
+}
+
+document.getElementById("messageFile").addEventListener("change",function(){
+ attachmentNames=Array.from(this.files).map(f=>f.name);
+ const area=document.getElementById("attachmentArea");
+
+ if(attachmentNames.length){
+ area.hidden=false;
+ area.textContent="Selected files: "+attachmentNames.join(", ");
+ }else{
+ area.hidden=true;
+ }
+});
+
+function sendMessage(){
+ const t=tickets.find(x=>x.id===selectedId);
+ if(!t)return;
+
+ const input=document.getElementById("messageInput");
+ const text=input.value.trim();
+
+ if(!text&&!attachmentNames.length){
+ alert("Please enter a message or select a file.");
+ return;
+ }
+
+ if(!t.messages)t.messages=[];
+
+ t.messages.push({
+ sender:"Administrator",
+ text:text||"Attachment shared.",
+ time:timeNow(),
+ files:[...attachmentNames]
+ });
+
+ addActivity(t,"Administrator sent a message");
+
+ saveData();
+ input.value="";
+ document.getElementById("messageFile").value="";
+ document.getElementById("attachmentArea").hidden=true;
+ attachmentNames=[];
+
+ renderMessages(t);
+ renderTimeline(t);
+}
+
+function updateStatus(){
+ const t=tickets.find(x=>x.id===selectedId);
+ if(!t)return;
+
+ const oldStatus=t.status;
+ const newStatus=document.getElementById("detailStatus").value;
+
+ if(oldStatus===newStatus)return;
+
+ t.status=newStatus;
+ addActivity(t,"Status changed from "+oldStatus+" to "+newStatus);
+
+ saveData();
+ refresh();
+
+ document.getElementById("detailBadges").innerHTML=
+ badge(t.status,"status")+" "+badge(t.priority,"priority");
+
+ renderTimeline(t);
+}
+
 document.getElementById("ticketForm").addEventListener("submit",e=>{
  e.preventDefault();
- let next=tickets.length?Math.max(...tickets.map(t=>t.id))+1:1;
- let code="TK-"+(1000+next);
- tickets.unshift({
- id:next,code,name:document.getElementById("customerName").value.trim(),
+
+ const next=tickets.length?Math.max(...tickets.map(t=>t.id))+1:1;
+ const code="TK-"+(1000+next);
+
+ const ticket={
+ id:next,
+ code,
+ name:document.getElementById("customerName").value.trim(),
  email:document.getElementById("customerEmail").value.trim(),
  subject:document.getElementById("subject").value.trim(),
  description:document.getElementById("description").value.trim(),
  priority:document.getElementById("priority").value,
  status:document.getElementById("newStatus").value,
  assigned:"Administrator",
- date:new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"})
- });
+ date:new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}),
+ messages:[],
+ activities:[{text:"Ticket created",time:timeNow()}]
+ };
+
+ tickets.unshift(ticket);
+ saveData();
  e.target.reset();
  refresh();
  showPage("tickets");
 });
+
+loadData();
 refresh();
 </script>
 </body>
